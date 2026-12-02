@@ -2,11 +2,12 @@ import React, { useEffect, useMemo, useState } from "react";
 import axios from "axios";
 import StatsCard from "../../components/statsCard";
 import DataTable from "../../components/data-table";
-import { Coins, ShieldCheck, UserPlus, Users } from "lucide-react";
+import { Coins, Search, ShieldCheck, UserPlus, Users, X } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const UserManagement = () => {
   const [users, setUsers] = useState([]);
+  const [searchTerm, setSearchTerm] = useState("");
   const [userTotals, setUserTotals] = useState({ totalUsers: 0, newToday: 0, verifiedUsers: 0 });
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -43,6 +44,15 @@ const UserManagement = () => {
       { title: "Player Coins", value: coins.toLocaleString(), icon: <Coins className="w-6 h-6 text-yellow-500" />, change: "Current total balance", gradient: "from-yellow-500 to-orange-400" },
     ];
   }, [users, userTotals]);
+
+  const filteredUsers = useMemo(() => {
+    const query = searchTerm.trim().toLocaleLowerCase();
+    if (!query) return users;
+    return users.filter((user) =>
+      [user.name, user.username, user.email]
+        .some((value) => String(value || "").toLocaleLowerCase().includes(query))
+    );
+  }, [searchTerm, users]);
 
   const columns = [
     {
@@ -82,7 +92,37 @@ const UserManagement = () => {
       {loading ? (
         <div className="rounded-xl bg-white p-12 text-center text-gray-500">Loading registered users...</div>
       ) : (
-        <DataTable data={users} columns={columns} title="Registered Users" itemsPerPage={8} />
+        <div>
+          <div className="flex flex-col gap-3 border-b border-gray-100 bg-white px-5 pt-5 sm:flex-row sm:items-center sm:justify-between sm:px-8">
+            <h2 className="text-2xl font-bold text-gray-900">Registered Users</h2>
+            <div className="relative w-full sm:max-w-sm">
+              <Search aria-hidden="true" size={18} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+              <input
+                type="search"
+                value={searchTerm}
+                onChange={(event) => setSearchTerm(event.target.value)}
+                placeholder="Search name, username, or email"
+                aria-label="Search registered users by name, username, or email"
+                className="w-full rounded-lg border border-gray-300 bg-white py-2.5 pl-10 pr-10 text-sm text-gray-900 outline-none transition focus:border-purple-500 focus:ring-2 focus:ring-purple-100"
+              />
+              {searchTerm && (
+                <button
+                  type="button"
+                  onClick={() => setSearchTerm("")}
+                  aria-label="Clear user search"
+                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700"
+                ><X size={17} /></button>
+              )}
+            </div>
+          </div>
+          <DataTable
+            key={searchTerm}
+            data={filteredUsers}
+            columns={columns}
+            itemsPerPage={8}
+            emptyMessage={searchTerm ? `No users match “${searchTerm.trim()}”.` : "No registered users found."}
+          />
+        </div>
       )}
     </div>
   );

@@ -7,6 +7,7 @@ export default function DataTable({
   columns = [],
   itemsPerPage = 8,
   title = "",
+  emptyMessage = "No records found.",
   onActionClick = null,
   getRowClassName = null,
 }) {
@@ -54,7 +55,13 @@ export default function DataTable({
             </tr>
           </thead>
           <tbody className="divide-y divide-gray-200">
-            {paginatedData.map((row, idx) => (
+            {paginatedData.length === 0 ? (
+              <tr>
+                <td colSpan={columns.length} className="px-6 py-12 text-center text-sm text-gray-500">
+                  {emptyMessage}
+                </td>
+              </tr>
+            ) : paginatedData.map((row, idx) => (
               <tr
                 key={row.id || idx}
                 className={`hover:bg-gray-50 transition-colors ${
