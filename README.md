@@ -7,6 +7,8 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 PS C:\Users\akind\Desktop\Cedugames_BE> \
 acces the BE from here
 
+audit the last implementations for any gap,error  orbugand fix them neatly
+
 merge every commitson he staging branches of these to rpo to the main so thatgithub stays updated
 
 
