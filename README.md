@@ -4,12 +4,13 @@ This project was bootstrapped with [Create React App](https://github.com/faceboo
 
 ## Available Scripts
 
-PS C:\Users\akind\Desktop\Cedugames_BE> \
-acces the BE from here
-
+C:\Users\akind\Desktop\CEDU-Project\Cedugames_BE>
+PS C:\Users\akind\Desktop\CEDU-Project\Cedugames_Users> 
+PS C:\Users\akind\Desktop\CEDU-Project\Cedu-Institute> 
+access all the sibling folders from here for all end toend wiring
 audit the last implementations for any gap,error  orbugand fix them neatly
 
-merge every commitson he staging branches of these to rpo to the main so thatgithub stays updated
+merge every commits on he staging branches of these to repo to the main so that github stays updated
 
 
 In the project directory, you can run:

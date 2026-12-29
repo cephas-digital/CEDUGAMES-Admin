@@ -125,7 +125,7 @@ export const loadUser = () => async (dispatch) => {
     }
   } catch (err) {
     if (err) console.log({ error: err.response?.data, err });
-    if (err?.response?.status === 429) toast.error(err?.response?.data);
+    if (err?.response?.status === 429) toast.error(err?.response?.data?.message || "Too many requests. Please try again later.");
     dispatch(getUserFail());
     dispatch(getErrorText(err?.response?.data?.message || ""));
   }

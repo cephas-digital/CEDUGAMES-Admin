@@ -1,5 +1,17 @@
 import axios from "axios";
 
+const CLIENT_SESSION_KEY = "cedugames_client_session_id";
+const getClientSessionId = () => {
+	let id = sessionStorage.getItem(CLIENT_SESSION_KEY);
+	if (!id) {
+		id = typeof crypto !== "undefined" && crypto.randomUUID
+			? crypto.randomUUID()
+			: "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => { const r = Math.random() * 16 | 0; return (c === "x" ? r : (r & 3 | 8)).toString(16); });
+		sessionStorage.setItem(CLIENT_SESSION_KEY, id);
+	}
+	return id;
+};
+
 let expiryTimer;
 let loggingOut = false;
 const startSubmitFeedback = config => {
@@ -93,4 +105,5 @@ export const SetDefaultHeaders = () => {
 	axios.defaults.baseURL = useURL;
 	axios.defaults.timeout = 30000;
 	axios.defaults.headers.common["frontend-source"] = "webuser";
+	axios.defaults.headers.common["X-Client-Session-Id"] = getClientSessionId();
 };

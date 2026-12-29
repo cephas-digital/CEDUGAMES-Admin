@@ -161,7 +161,7 @@ export const apiCall = async (type, url, data, getter, headers) => {
     return { response };
   } catch (err) {
     if (err) console.log({ error: err.response?.data, err });
-    if (err?.response?.status === 429) toast.error(err?.response?.data);
+    if (err?.response?.status === 429) toast.error(err?.response?.data?.message || "Too many requests. Please try again later.");
     if (type && type !== "get") {
       let error = err.response?.data?.error;
       if (error && error?.length > 1) {
